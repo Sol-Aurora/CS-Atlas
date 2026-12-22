@@ -1,0 +1,34 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6fa;color:#19233b;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+header,nav,footer,article div{display:flex;align-items:center;gap:10px}
+header{padding:14px 5%;background:white;border-bottom:1px solid #dee2eb;color:#687187}
+header b{font-size:21px;color:#383eb8;margin-right:24px}
+small,#restore,article span{margin-left:auto}
+small,output,article em{font: bold 13px monospace;letter-spacing:1px}
+main{width:min(1120px,94%);margin:26px auto}
+h1{margin:0;font-size:28px}
+p,aside,details{color:#606b80;margin:4px 0 18px}
+nav,article,footer{background:white;border:1px solid #dfe3ed;border-radius:16px;padding:14px;box-shadow:0 4px 14px #19233b06}
+button,select{cursor:pointer;border:1px solid #dee2ec;border-radius:9px;color:inherit;background:white;padding:9px 15px;font-weight:bold}
+button:hover,button[aria-pressed=true]{background:#ecedff;color:#403cbc;border-color:#aaaafa}
+#play{background:#4946d6;color:white;padding-inline:24px}
+input{flex:1;min-width:70px;accent-color:#4946d6}
+output{min-width:85px;text-align:center}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+article{min-width:0;padding:18px;--ink:#5149d3;--light:#dcdcff;--mid:#a69efc}
+article+article{--ink:#007b70;--light:#c0eee5;--mid:#53cdbb}
+article b{color:var(--ink);font-size:21px}
+article em{background:var(--light);color:var(--ink);padding:4px 8px;border-radius:6px}
+article div{color:#636f85}
+article strong{font: bold 20px monospace;color:#19233b;margin-right:14px}
+svg{width:100%;display:block;margin:16px 0;touch-action:none;cursor:crosshair;user-select:none}
+rect{fill:#edf0f6}
+.wall{fill:#35405a}.weight{fill:#ffdfaa}.seen{fill:var(--light)}.open{fill:var(--mid)}
+.route{fill:#ffcf73}.pin{fill:var(--ink)}
+text{font:bold 14px sans-serif;text-anchor:middle;pointer-events:none;fill:#573b17}
+.pin+text{fill:white}
+rect:hover{stroke:#16203b;stroke-width:2}
+#tools{display:flex;gap:5px}
+aside{margin:16px 0;font-size:13px;text-align:center}
+summary{cursor:pointer;font-weight:bold}
+@media(max-width:760px){section{grid-template-columns:1fr}nav,footer,#tools{flex-wrap:wrap}header span{display:none}button,select{padding:8px}article{padding:10px}article strong{margin:0}input{order:2;flex-basis:90%}}
