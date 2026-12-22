@@ -1,24 +1,40 @@
-# CS Atlas · 双图寻路实验
+# CS Atlas
 
-双击 **index.html** 即可离线运行。无需安装、构建或启动服务。
+**English** · [简体中文](README.zh-CN.md) · [Open the lab](https://sol-aurora.github.io/CS-Atlas/) · [MIT](LICENSE)
 
-![同一地图的算法轨迹](comparison.gif)
+How can two searches find the same minimum cost while exploring different parts of a map? Run Dijkstra and A* side by side, change one cell, then replay both searches from the beginning.
 
-点击播放或逐步推进，拖动进度条回看。选择画笔后在任一图上拖动，编辑会使两边回到第零步。重置保留编辑，恢复原图重新加载种子 45。起终点可重合，移动端点会将落点变为普通格。
+![Dijkstra explores a broad area while A* heads toward the goal on the same weighted grid](comparison.gif)
 
-## 如何读图
+## Try a 30-second experiment
 
-18 × 12 四邻接网格。普通格进入成本 1，数字格 5，墙不可通过。S 起点免费，G 终点计入成本。浅色为已展开区域，较深的彩色格为候选，金色标出最优路径。端点标记始终优先显示。
+The controls are in Chinese. Open the lab or [download the ZIP](https://github.com/Sol-Aurora/CS-Atlas/archive/refs/heads/main.zip), extract it and open `index.html` in a browser. No server, packages or network connection required after download.
 
-Dijkstra 按累计成本 g 取最小值。A* 按 g + h 选择，h 为曼哈顿距离乘全图最低可通行代价。每一步最多缩短一单位距离，付出的代价至少等于最低代价，因此 h 一致。两者在终点出队时结束，候选耗尽则无解。同分按行优先，等成本不更换前驱。展开数包括出队的起终点。
+1. Press **播放** (play). Pause at step 51 with **暂停** or drag the timeline there. A* has reached G. Use **单步** (step) to watch Dijkstra continue.
+2. Choose **墙** (wall) and block the remaining entrances to G on either grid. Both maps update together. Play to the end and look for **无解** (unreachable).
+3. Select **擦除** (erase) to reopen a gap. Paint **权重** (cost 5) across the route. When is a longer route cheaper?
 
-默认图两者成本均为 22，分别展开 149 和 51 个节点。这是单图结果。轨迹预先计算，播放速度与算法耗时无关。线性扫描和保存每步候选集的最坏时间及空间均为 O(V²)，仅用于小图。
+**重置** rewinds without losing edits. **恢复原图** restores seed 45. Move **S** or **G** onto a cell to make it ordinary terrain. If they coincide, the cost is zero.
 
-## 复测
+## Read the result
 
-- 在项目目录执行 `node --test`（已用 Node 24 验证）。独立 Bellman-Ford 校验四类边界与 300 张小图。模拟 DOM 验证控件逻辑。
-- Windows 下用 Node、Python 和 Pillow 执行 `python gif.py` 重建轨迹动画。GIF 独立绘制，每三步采样一次。
-- 可选的 `node capture.cjs` 用无头 Chrome 验证交互、检查窄屏宽度并输出 .frames 截图，需允许本机调试端口，当前尚未跑通。可用 CHROME 环境变量指定程序位置。
-- 手动检查时，在 G 四周画墙，两侧应显示无解。将 S 移至 G，应展开一次且成本为零。恢复原图后检查上述默认结果。
+| Seed 45 · 18 × 12 | Priority | Expanded | Path cost |
+| --- | --- | ---: | ---: |
+| Dijkstra | g | 149 | 22 |
+| A* | g + h | 51 | 22 |
 
-后续方向见 [PLAN.md](PLAN.md)。尚未选定开源许可证。
+Each move enters an orthogonal neighbor and costs 1 or 5. The start is free. Dark walls block movement. Pale cells have been expanded, saturated cells are waiting and gold marks the final route.
+
+**g** is the best cost found so far. **h** is Manhattan distance times the minimum traversable cost. One move can reduce that estimate by at most the cost of the move, so the heuristic is consistent. Both searches break ties in row-major order and stop when G is removed from the frontier. Counts include S and G.
+
+These numbers describe one map. Playback uses precomputed frames and does not measure execution time. A* is not always faster.
+
+## Develop
+
+Run `node --test` with Node.js 24. [Search tests](search.test.js) compare both algorithms with Bellman–Ford on four edge cases and 300 generated grids. [Control tests](ui.test.js) use a simulated DOM. For a manual check, try overlapping endpoints and resetting after an edit.
+
+[search.js](search.js) records the search, and [ui.js](ui.js) renders synchronized SVG grids. Linear selection and frontier snapshots use up to O(V²) time and space on these small grids. On Windows, `python gif.py` recreates the illustration with Node.js and Pillow.
+
+The [workflow](.github/workflows/site.yml) tests pull requests and main. Only successful main builds can deploy to GitHub Pages. For a fork, select GitHub Actions under Settings → Pages and update the demo links.
+
+[MIT License](LICENSE) © 2026 Sol-Aurora
