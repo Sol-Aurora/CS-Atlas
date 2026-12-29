@@ -1,40 +1,47 @@
-# CS Atlas
+# CS Atlas · Pathfinding lab
 
-**English** · [简体中文](README.zh-CN.md) · [Open the lab](https://sol-aurora.github.io/CS-Atlas/) · [MIT](LICENSE)
+**English** · [简体中文](README.zh-CN.md) · [Live demo](https://sol-aurora.github.io/CS-Atlas/) · [Mobile view](docs/mobile-en.jpg) · [MIT](LICENSE)
 
-How can two searches find the same minimum cost while exploring different parts of a map? Run Dijkstra and A* side by side, change one cell, then replay both searches from the beginning.
+Why does one search expand 149 cells while another reaches the same goal in 51? Run Dijkstra and A* on a shared map, change the terrain and see when that advantage disappears.
 
-![Dijkstra explores a broad area while A* heads toward the goal on the same weighted grid](comparison.gif)
+![Seed 45 after both searches finish, showing equal cost and different explored areas](docs/lab-en.jpg)
 
-## Try a 30-second experiment
+## Try it in 30 seconds
 
-The controls are in Chinese. Open the lab or [download the ZIP](https://github.com/Sol-Aurora/CS-Atlas/archive/refs/heads/main.zip), extract it and open `index.html` in a browser. No server, packages or network connection required after download.
+1. Press **Play** on Seed 45. Drag the timeline to step 51. A* has reached G while Dijkstra is still searching.
+2. Skip to the end. Both paths cost 22. Compare the dotted areas and the solid route lines.
+3. Select **Single corridor** and play again. What can a distance estimate change when there is only one way forward?
 
-1. Press **播放** (play). Pause at step 51 with **暂停** or drag the timeline there. A* has reached G. Use **单步** (step) to watch Dijkstra continue.
-2. Choose **墙** (wall) and block the remaining entrances to G on either grid. Both maps update together. Play to the end and look for **无解** (unreachable).
-3. Select **擦除** (erase) to reopen a gap. Paint **权重** (cost 5) across the route. When is a longer route cheaper?
+Switch languages at any time. Your choice is saved locally when storage is available. The simulation continues from the same step.
 
-**重置** rewinds without losing edits. **恢复原图** restores seed 45. Move **S** or **G** onto a cell to make it ordinary terrain. If they coincide, the cost is zero.
+## Five experiments
 
-## Read the result
+| Map | Question | Dijkstra expanded | A* expanded | Minimum cost |
+| --- | --- | ---: | ---: | ---: |
+| Seed 45 | How much terrain gets explored? | 149 | 51 | 22 |
+| Open field | What happens without walls? | 205 | 21 | 20 |
+| Detour | Where is the gap? | 194 | 111 | 26 |
+| Weighted terrain | Can 17 moves beat 15? | 185 | 25 | 17 |
+| Single corridor | Can both do the same work? | 16 | 16 | 15 |
 
-| Seed 45 · 18 × 12 | Priority | Expanded | Path cost |
-| --- | --- | ---: | ---: |
-| Dijkstra | g | 149 | 22 |
-| A* | g + h | 51 | 22 |
+**Edit** · Choose a brush, then tap or drag on either grid. Select View to scroll freely. With a grid focused, use arrows to move and Enter or Space to paint. Esc pauses and exits editing. Reset rewinds your map. Restore Seed 45 discards edits. Moving an endpoint makes its cell cost 1.
 
-Each move enters an orthogonal neighbor and costs 1 or 5. The start is free. Dark walls block movement. Pale cells have been expanded, saturated cells are waiting and gold marks the final route.
+**Share** · Copy map link stores only the two endpoints and 216 terrain digits in a versioned URL fragment. Recipients start at step zero. Invalid links fall back to Seed 45. A localhost link requires the same local server. Offline files target the public demo, which must support the same link format.
 
-**g** is the best cost found so far. **h** is Manhattan distance times the minimum traversable cost. One move can reduce that estimate by at most the cost of the move, so the heuristic is consistent. Both searches break ties in row-major order and stop when G is removed from the frontier. Counts include S and G.
+## What the numbers mean
 
-These numbers describe one map. Playback uses precomputed frames and does not measure execution time. A* is not always faster.
+Each move enters one horizontal or vertical neighbor. Ordinary cells cost 1, numbered cells cost 5 and walls block entry. S is free. A dashed outline marks the frontier, dots mark expansion and a line traces the final route.
 
-## Develop
+Dijkstra minimizes the known cost g. A* minimizes g + h, where h is Manhattan distance times the smallest entry cost. A move can reduce h by at most its cost, so the heuristic is consistent. Both searches stop when G is selected for expansion. Ties favor the topmost, then leftmost cell. Counts include the start and any expanded goal. Different optimal routes can have equal cost.
 
-Run `node --test` with Node.js 24. [Search tests](search.test.js) compare both algorithms with Bellman–Ford on four edge cases and 300 generated grids. [Control tests](ui.test.js) use a simulated DOM. For a manual check, try overlapping endpoints and resetting after an edit.
+Playback uses precomputed frames. Expansion counts alone cannot predict runtime. On this bounded four-neighbor grid, linear minimum selection takes O(V²) time and keeping frontier snapshots uses O(V²) space in the worst case. The small fixed grid keeps the code easy to inspect.
 
-[search.js](search.js) records the search, and [ui.js](ui.js) renders synchronized SVG grids. Linear selection and frontier snapshots use up to O(V²) time and space on these small grids. On Windows, `python gif.py` recreates the illustration with Node.js and Pillow.
+## Run locally
 
-The [workflow](.github/workflows/site.yml) tests pull requests and main. Only successful main builds can deploy to GitHub Pages. For a fork, select GitHub Actions under Settings → Pages and update the demo links.
+Open `index.html` directly or extract the [source ZIP](https://github.com/Sol-Aurora/CS-Atlas/archive/refs/heads/main.zip) first. No build, dependencies or backend. Run `node --test` with Node.js 24. The suite includes a separate Bellman–Ford reference, 400 generated grids, preset regressions, link validation and simulated UI controls.
 
-[MIT License](LICENSE) © 2026 Sol-Aurora
+[Search](search.js) · [Maps and links](lab.js) · [Translations](i18n.js) · [Interface](ui.js) · [Design](docs/DESIGN.md) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md)
+
+[GitHub Actions](.github/workflows/site.yml) runs tests on pull requests and main. Successful main builds can deploy to Pages. Forks should update the demo URL and offline sharing target.
+
+Code, original SVG artwork and screenshots are available under the [MIT License](LICENSE) © 2026 Sol-Aurora.

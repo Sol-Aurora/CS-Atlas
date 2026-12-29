@@ -1,0 +1,40 @@
+const messages={
+ lab:['01  /  GRAPH SEARCH','01  /  图搜索'],
+ title:['Pathfinding lab','最短路径实验室'],
+ choose:['Choose a map','选择地图'],share:['Copy map link','复制地图链接'],
+ copied:['Map link copied.','已复制地图链接。'],manual:['Copy the selected link.','请手动复制选中的链接。'],
+ invalid:['Invalid map link. Loaded Seed 45.','地图链接无效，已载入种子 45。'],
+ seed:['Seed 45','种子 45'],open:['Open field','开放地图'],detour:['Detour','障碍绕行'],
+ weighted:['Weighted terrain','加权地形'],corridor:['Single corridor','单行通道'],custom:['Custom map','自定义地图'],
+ seedTip:['Press Play to compare both searches. Pause at step 51 to see which one reaches G first.','点击播放对比两种搜索。在第 51 步暂停，看看谁先到达 G。'],
+ openTip:['Press Play. How far does each search spread without walls?','点击播放。没有障碍时，两侧搜索会扩散多远？'],
+ detourTip:['Press Play. Watch both searches find the only gap in the wall.','点击播放。观察两侧如何找到墙上唯一的缺口。'],
+ weightedTip:['Press Play. Can a longer route cost less than crossing the strip of 5s?','点击播放。多走几步能比直接穿过高成本地带更便宜吗？'],
+ corridorTip:['Press Play. Can a distance estimate help when there is only one way forward?','点击播放。只有一个前进方向时，距离估计还有帮助吗？'],
+ customTip:['Press Play to test your map. Both searches use the same terrain.','点击播放测试你的地图。两侧使用相同的地形。'],
+ controls:['Playback','回放控制'],play:['▶  Play','▶  播放'],pause:['Ⅱ  Pause','Ⅱ  暂停'],replay:['↻  Replay','↻  重播'],
+ step:['Step →','单步 →'],reset:['↺ Reset','↺ 重置'],speed:['Playback speed','回放速度'],timeline:['Search step','搜索步数'],
+ ready:['Ready','就绪'],running:['Searching','搜索中'],paused:['Paused','已暂停'],done:['Reached G','已到达'],blocked:['No route','无解'],
+ expanded:['Expanded','已展开'],cost:['Path cost','路径成本'],frontier:['Frontier','待展开'],current:['Current','当前'],route:['Best path','最优路径'],
+ plain:['Cost 1','成本 1'],wall:['Wall','墙'],weight:['Cost 5','成本 5'],erase:['Erase','擦除'],start:['Start','起点'],goal:['Goal','终点'],
+ view:['View','查看'],restore:['Restore Seed 45','恢复种子 45'],grid:['map','地图'],
+ idle:['Choose a tool to edit either map. Reset rewinds the search and keeps your edits.','选画笔后可编辑任一地图。重置仅回退搜索，保留地图修改。'],
+ edit:['Tap a cell or drag to paint. Use arrow keys and Enter on a focused map. Esc exits editing.','点按或拖动画笔。聚焦地图后用方向键移动，回车绘制，Esc 退出编辑。'],
+ why:['How do the searches choose a cell?','两种算法如何选择下一个格子？'],
+ guide:['Dijkstra picks the lowest known cost g. A* ranks by g + h. Here h is the Manhattan distance to G times the lowest entry cost. Each move changes the distance by one, so the estimate cannot drop by more than the move costs. Ties go to the topmost, then leftmost cell. Moves are horizontal or vertical. Entering a cell costs 1 or 5. S is free. Counts include S and G when expanded.','Dijkstra 选择累计成本 g 最低的格子。A* 按 g + h 排序。h 是到 G 的曼哈顿距离乘最低通行成本。每步距离只变化一格，估计值的降幅不会超过该步成本。同分时先上后左。只能上下左右移动，进入格子花费 1 或 5，起点免费。展开数计入已取出的起点和终点。'],
+ equal:['Both expanded {0} cells.','两侧各展开 {0} 格。'],
+ less:['{0} expanded {1} fewer cells ({2} vs {3}).','{0} 少展开 {1} 格（Dijkstra {2}，A* {3}）。'],
+ optimal:['Both found the minimum cost of {0}. The distance estimate never overstates the remaining cost, so A* preserves optimality.','两侧最优成本均为 {0}。距离估计不会高估剩余成本，因此 A* 仍能保证最优。'],
+ same:['S and G coincide. No moves are needed and the cost is zero.','起终点重合，无需移动，成本为零。'],
+ none:['Both searches exhausted all reachable cells without finding G.','两侧都已遍历所有可达格子，无法到达 G。'],
+ bias:['A* uses distance to favor cells closer to G when costs are equal.','累计成本相同时，A* 优先考虑更靠近 G 的格子。'],
+ narrow:['With only one choice at each step, the estimate cannot prune any work.','每步只有一个选择，启发函数无法减少展开数。'],
+ longer:['The direct route takes {0} moves and costs {1}. Going around takes {2} moves and costs {3}.','直行 {0} 步花费 {1}，绕行 {2} 步仅花费 {3}。'],
+ caveat:['Expansion counts measure search effort. Playback speed is independent of runtime. A* is not always faster.','展开数反映搜索范围。回放速度与实际耗时无关，A* 并非总是更快。'],
+ mismatch:['Results disagree. Check the map and report this issue.','结果不一致，请检查地图并反馈问题。'],
+ switcher:['Switch to Simplified Chinese','切换至英文'],position:['Row {0}, column {1}','第 {0} 行，第 {1} 列']
+}
+let locale='en'
+function t(key,...args){
+ return messages[key][Number(locale==='zh')].replace(/\{(\d)\}/g,(_,i)=>args[i])
+}

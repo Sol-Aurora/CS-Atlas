@@ -41,17 +41,19 @@ async function main(){
  assert.equal(await js('time'),t)
  assert.equal(await js('$("#step").click();time'),t+1)
  assert.equal(await js('$("#reset").click();time'),0)
- const [x,y]=await js('var box=$("rect:nth-of-type(2)").getBoundingClientRect();[box.x+10,box.y+10]')
- for(const i of [1,0,2]){
+ const [x,y]=await js('var box=$("article g:nth-of-type(2) rect").getBoundingClientRect();[box.x+10,box.y+10]')
+ for(const i of [2,1,3]){
   await js('$("#tools").children['+i+'].click()')
   for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,x,y,button:'left',clickCount:1})
-  assert.equal(await js('map[1]'),[0,5,1][i])
-  assert.equal(await js('panels[0].querySelector("rect").outerHTML===panels[1].querySelector("rect").outerHTML'),true)
+  assert.equal(await js('board.map[1]'),[null,0,5,1][i])
+  assert.equal(await js('panels[0].cells[1].outerHTML===panels[1].cells[1].outerHTML'),true)
  }
- await size(390,844)
- assert.ok(await js('document.documentElement.scrollWidth<=390'))
+ await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]})
+ assert.equal(await js('getComputedStyle($("#play")).transitionDuration'),'0s')
+ await size(375,812)
+ assert.ok(await js('document.documentElement.scrollWidth<=375'))
  await size(1200,930)
- await js('$("#tools").firstChild.click();restore()')
+ await js('loadMap("seed");language("en")')
  fs.mkdirSync('.frames',{recursive:true})
  const max=await js('limit')
  for(let n=0;n<=Math.ceil(max/5);n++){
@@ -59,7 +61,7 @@ async function main(){
   const {data}=await send('Page.captureScreenshot',{format:'png'})
   fs.writeFileSync('.frames/'+String(n).padStart(3,'0')+'.png',Buffer.from(data,'base64'))
  }
- console.log(await js('panels.map(p=>p.innerText)'))
+ console.log(await js('panels.map(p=>p.status.textContent)'))
  ws.close()
 }
 main().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>proc.kill())

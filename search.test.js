@@ -36,3 +36,11 @@ test('300 张合成小图',()=>{
     verify(a,5,16,3)
   }
 })
+test('non-unit minimum and varied terrain',()=>{
+  verify([2,9,3,2,2,2],3,0,2,9)
+  for(let i=1;i<=100;i++){
+    const a=terrain(i*12345,24).map((v,j)=>v?2+(i*j)%8:0)
+    a[0]=a[23]=2
+    verify(a,6,0,23)
+  }
+})
