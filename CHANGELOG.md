@@ -1,6 +1,6 @@
 # Changelog · 版本记录
 
-## Unreleased · 未发布
+## v1.0.0 · 2026-12-29
 
 - English and Simplified Chinese controls, persistent language choice and synchronized replay. 双语切换保留实验状态。
 - Five maps, results based on each run and versioned map links. 五张地图、动态解释与可分享地图。

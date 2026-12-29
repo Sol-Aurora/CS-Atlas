@@ -44,3 +44,23 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+
+  release-v1:
+    # Only this transition on the upstream main branch publishes the first stable version.
+    if: github.repository == 'Sol-Aurora/CS-Atlas' && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'b05133a4c516dd1159dcf8ac3253fb94e6b989a2'
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish v1.0.0 and the offline lab
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          zip -q CS-Atlas-v1.0.0.zip index.html style.css search.js lab.js i18n.js ui.js LICENSE
+          unzip -t CS-Atlas-v1.0.0.zip
+          gh release create v1.0.0 CS-Atlas-v1.0.0.zip --target "$GITHUB_SHA" --title "CS Atlas v1.0.0 · Pathfinding Lab" --notes-file RELEASE.md

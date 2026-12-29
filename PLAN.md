@@ -1,9 +1,10 @@
-# CS Atlas 开发计划
+# CS Atlas · Maintenance / 维护阶段
 
-第一阶段交付可离线打开的双图寻路实验。先建立纯函数搜索轨迹与独立基准，再将同一份地图和时间轴绑定到两个 SVG，最后用浏览器验证交互并录制 GIF。
+The v1.0 scope is complete. Keep the lab focused on comparing Dijkstra and A* on one editable grid. Prioritize reproducible defects, accessibility, translations, browser compatibility and deployment maintenance. New algorithms and infrastructure require a separate proposal.
 
-选择原生 HTML、CSS、经典 JS 脚本以支持 file:// 双击运行。SVG 保留每格坐标和文字。小图用线性扫描选最小值，方便审查平局规则。Node 内置测试无需安装依赖。录制工具独立于运行时。
+版本范围已完成。优先处理可复现缺陷、无障碍、翻译、浏览器兼容性与部署维护。新增算法或基础设施需另行评估。
 
-验收覆盖四类边界图、随机小图、回放一致性、两侧同步编辑与最优成本。展开数仅度量搜索工作量的一部分。
-
-第二阶段建议增加可分享的地图编码、键盘绘图与逐节点推导。第三阶段根据性能测量决定是否使用堆和 Worker，再扩展图算法。发布前确认许可证和远端归属。
+- Run `node --test` on Node 24 and check the five examples in the README.
+- Follow [the UI checks](docs/DESIGN.md) for changes to interaction or rendering.
+- Check shared links for backward compatibility and verify the Pages file list.
+- Use [the contribution guide](CONTRIBUTING.md) and record user-visible changes in [the changelog](CHANGELOG.md).
